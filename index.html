@@ -1,0 +1,492 @@
+  <!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#050b18">
+
+<title>Bazigar Anuj | Cricket Updates</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Barlow+Condensed:wght@600;700;800;900&family=Rajdhani:wght@500;600;700&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --blue: #27a9ff;
+  --blue-bright: #8cdbff;
+  --white: #f5fbff;
+  --bg: #050b18;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html, body {
+  min-height: 100%;
+}
+
+body {
+  min-height: 100svh;
+  display: grid;
+  place-items: center;
+  padding: 14px;
+  overflow-x: hidden;
+  color: var(--white);
+  font-family: "Rajdhani", sans-serif;
+
+  background:
+    radial-gradient(ellipse at 50% 7%, rgba(26,150,255,.24), transparent 39%),
+    radial-gradient(ellipse at 90% 88%, rgba(120,220,255,.10), transparent 34%),
+    linear-gradient(145deg, #020611 0%, #09172c 52%, #030711 100%);
+}
+
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  opacity: .16;
+
+  background-image:
+    linear-gradient(rgba(130,205,255,.09) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(130,205,255,.09) 1px, transparent 1px);
+
+  background-size: 34px 34px;
+  mask-image: linear-gradient(to bottom, black, transparent 88%);
+}
+
+.wrap {
+  width: min(100%, 430px);
+  position: relative;
+  z-index: 1;
+}
+
+.panel {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  text-align: center;
+  padding: 23px 19px 17px;
+
+  border: 1px solid rgba(95,195,255,.48);
+  border-radius: 25px;
+
+  background:
+    linear-gradient(155deg, rgba(12,35,65,.97), rgba(4,11,25,.98) 70%);
+
+  box-shadow:
+    0 0 30px rgba(35,155,255,.18),
+    0 20px 55px rgba(0,0,0,.62),
+    inset 0 1px 0 rgba(255,255,255,.13);
+}
+
+.panel::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  width: 190%;
+  height: 90px;
+  top: -38px;
+  left: -45%;
+  transform: rotate(-13deg);
+
+  background:
+    linear-gradient(90deg, transparent, rgba(210,245,255,.14), transparent);
+
+  animation: sweep 5s ease-in-out infinite;
+  pointer-events: none;
+}
+
+/* TOP LABEL */
+
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+
+  padding: 7px 13px;
+  border: 1px solid rgba(110,205,255,.48);
+  border-radius: 30px;
+
+  color: #d7f3ff;
+  background: rgba(35,155,255,.09);
+
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+
+  box-shadow: 0 0 15px rgba(39,169,255,.12);
+}
+
+.live-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #7fe0ff;
+  box-shadow: 0 0 11px #43bdff;
+  animation: pulse 1.4s infinite;
+}
+
+/* CHANNEL LOGO */
+
+.logo-ring {
+  width: 116px;
+  height: 116px;
+  margin: 17px auto 13px;
+  padding: 4px;
+  border-radius: 50%;
+
+  background:
+    conic-gradient(
+      from 0deg,
+      #eafaff,
+      #27a9ff,
+      #8cdbff,
+      #1769d2,
+      #eafaff
+    );
+
+  box-shadow:
+    0 0 20px rgba(39,169,255,.48),
+    0 0 40px rgba(125,220,255,.17);
+
+  animation: ringGlow 3s ease-in-out infinite;
+}
+
+.logo-ring img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 50%;
+  border: 3px solid #07162b;
+  background: #102747;
+}
+
+/* HEADING */
+
+h1 {
+  margin: 0;
+  font-family: "Anton", sans-serif;
+  font-size: clamp(43px, 12vw, 55px);
+  line-height: .98;
+  letter-spacing: 1.4px;
+  text-transform: uppercase;
+
+  background:
+    linear-gradient(
+      180deg,
+      #ffffff 0%,
+      #d9f5ff 34%,
+      #63c8ff 72%,
+      #f4fcff 100%
+    );
+
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+
+  filter: drop-shadow(0 0 11px rgba(65,180,255,.38));
+}
+
+.subtitle {
+  margin: 9px 0 16px;
+  color: #c6eaff;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+}
+
+/* HIGHLIGHTS */
+ .highlights {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 7px;
+  margin-bottom: 19px;
+}
+
+.chip {
+  padding: 7px 10px;
+  border: 1px solid rgba(87,190,255,.34);
+  border-radius: 8px;
+
+  color: #d9f4ff;
+
+  background:
+    linear-gradient(
+      135deg,
+      rgba(35,155,255,.15),
+      rgba(255,255,255,.04)
+    );
+
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: .8px;
+}
+
+.chip.white {
+  color: #fff;
+  border-color: rgba(255,255,255,.28);
+}
+
+/* TELEGRAM BUTTON */
+
+.join-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+
+  width: 100%;
+  min-height: 59px;
+  padding: 14px 17px;
+
+  border: 1px solid rgba(255,255,255,.9);
+  border-radius: 13px;
+
+  color: #041426;
+
+  background:
+    linear-gradient(
+      105deg,
+      #f8fdff 0%,
+      #a9e7ff 38%,
+      #43baff 100%
+    );
+
+  box-shadow:
+    0 0 20px rgba(39,169,255,.42),
+    0 7px 0 #15548b,
+    0 14px 25px rgba(0,0,0,.42);
+
+  text-decoration: none;
+  text-transform: uppercase;
+
+  font-family: "Barlow Condensed", sans-serif;
+  font-size: 23px;
+  font-weight: 900;
+  letter-spacing: 1.5px;
+
+  animation: buttonGlow 2.2s ease-in-out infinite;
+  transition: transform .18s ease, filter .18s ease;
+}
+
+.join-btn:active {
+  transform: translateY(3px) scale(.985);
+  filter: brightness(1.08);
+}
+
+.telegram-icon {
+  width: 23px;
+  height: 23px;
+  flex: 0 0 auto;
+  fill: currentColor;
+}
+
+.note {
+  margin: 14px 0 0;
+  color: #a9c8df;
+  font-size: 12px;
+  letter-spacing: .5px;
+}
+
+/* FOOTER */
+
+.footer {
+  margin-top: 17px;
+  padding-top: 12px;
+  border-top: 1px solid rgba(120,205,255,.17);
+
+  color: #9bb7cc;
+  font-size: 11px;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+
+.footer a {
+  color: #bdeaff;
+  font-weight: 700;
+  text-decoration: none;
+  text-shadow: 0 0 9px rgba(85,190,255,.55);
+}
+
+/* GLOWING PARTICLES */
+
+.spark {
+  position: absolute;
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+
+  background: #dff8ff;
+  box-shadow: 0 0 10px 2px rgba(105,210,255,.75);
+
+  animation: float 4s ease-in-out infinite;
+  pointer-events: none;
+}
+
+.s1 { top: 20%; left: 8%; }
+.s2 { top: 38%; right: 8%; animation-delay: 1s; }
+.s3 { bottom: 19%; left: 12%; animation-delay: 2s; }
+
+/* ANIMATIONS */
+
+@keyframes pulse {
+  50% {
+    opacity: .45;
+    transform: scale(.75);
+  }
+}
+
+@keyframes ringGlow {
+  50% {
+    box-shadow:
+      0 0 27px rgba(39,169,255,.65),
+      0 0 48px rgba(125,220,255,.24);
+  }
+}
+
+@keyframes buttonGlow {
+  50% {
+    box-shadow:
+      0 0 28px rgba(39,169,255,.6),
+      0 7px 0 #15548b,
+      0 14px 25px rgba(0,0,0,.42);
+  }
+}
+
+@keyframes sweep {
+  0%, 100% {
+    transform: translateX(-12%) rotate(-13deg);
+    opacity: .2;
+  }
+  50% {
+    transform: translateX(12%) rotate(-13deg);
+    opacity: .8;
+  }
+}
+
+@keyframes float {
+  0%, 100% {
+    transform: translateY(0);
+    opacity: .35;
+  }
+  50% {
+    transform: translateY(-12px);
+    opacity: 1;
+  }
+}
+
+/* MOBILE */
+
+@media (max-width: 360px) {
+  .panel {
+    padding: 20px 15px 15px;
+  }
+
+  .logo-ring {
+    width: 102px;
+    height: 102px;
+  }
+
+  h1 {
+    font-size: 42px;
+  }
+
+  .chip {
+    padding: 6px 8px;
+    font-size: 9px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<main class="wrap">
+
+<section class="panel">
+
+<span class="spark s1"></span>
+<span class="spark s2"></span>
+<span class="spark s3"></span>
+
+<div class="eyebrow">
+  <span class="live-dot"></span>
+  Cricket Match Desk
+</div>
+
+<div class="logo-ring">
+  <img
+    src="https://i.postimg.cc/ZYDX18nL/IMG-20261226-235229-809.jpg"
+    alt="Bazigar Anuj channel logo"
+  >
+</div>
+
+<h1>Bazigar Anuj</h1>
+
+<p class="subtitle">
+  Cricket • Toss • Match Updates
+</p>
+
+<div class="highlights">
+  <span class="chip">TOSS UPDATES</span>
+  <span class="chip white">MATCH ANALYSIS</span>
+  <span class="chip">CRICKET INSIGHTS</span>
+</div>
+
+<!-- TELEGRAM JOIN BUTTON -->
+<a
+  class="join-btn"
+  href="https://t.me/+9kwZDkDzXNFmNjY1"
+  target="_blank"
+  rel="noopener noreferrer"
+  aria-label="Join Bazigar Anuj on Telegram"
+>
+
+  <svg class="telegram-icon" viewBox="0 0 24 24">
+    <path d="M21.7 4.3 18.5 20c-.2 1.1-.8 1.3-1.6.8l-4.5-3.3-2.2 2.1c-.2.2-.4.4-.8.4l.3-4.6 8.4-7.6c.4-.3-.1-.5-.6-.2L7.1 14.2l-4.5-1.4c-1-.3-1-1 .2-1.5L20.4 4.1c.9-.3 1.6.2 1.3.2Z"/>
+  </svg>
+
+  JOIN TELEGRAM
+
+</a>
+
+<p class="note">
+  Your cricket updates, all in one place
+</p>
+
+<!-- CLICKABLE ADMIN BRANDING -->
+
+<div class="footer">
+  Ads managed by
+
+  <a
+    href="https://t.me/selix_owner"
+    target="_blank"
+    rel="noopener noreferrer"
+  >
+    @selix_owner
+  </a>
+</div>
+
+</section>
+</main>
+
+</body>
+</html>
